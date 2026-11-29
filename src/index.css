@@ -15,7 +15,7 @@
   html,
   body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--font-sans);
     background-color: #F8FAFC;
     color: #0F172A;
@@ -31,7 +31,7 @@
 
 /* Apple-Inspired Frosted Glass Panels */
 .frosted-panel {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.76);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -50,30 +50,15 @@
 /* Soft Edge-Feathered Mask for Seamless Daylight Video Integration */
 .video-vignette-mask {
   -webkit-mask-image: radial-gradient(
-    ellipse 85% 85% at 62% 50%,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.55) 72%,
+    ellipse 88% 88% at 62% 50%,
+    rgba(0, 0, 0, 1) 44%,
+    rgba(0, 0, 0, 0.58) 74%,
     rgba(0, 0, 0, 0) 100%
   );
   mask-image: radial-gradient(
-    ellipse 85% 85% at 62% 50%,
-    rgba(0, 0, 0, 1) 42%,
-    rgba(0, 0, 0, 0.55) 72%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-.service-video-mask {
-  -webkit-mask-image: radial-gradient(
-    ellipse 94% 92% at 50% 50%,
-    rgba(0, 0, 0, 1) 62%,
-    rgba(0, 0, 0, 0.75) 84%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 94% 92% at 50% 50%,
-    rgba(0, 0, 0, 1) 62%,
-    rgba(0, 0, 0, 0.75) 84%,
+    ellipse 88% 88% at 62% 50%,
+    rgba(0, 0, 0, 1) 44%,
+    rgba(0, 0, 0, 0.58) 74%,
     rgba(0, 0, 0, 0) 100%
   );
 }
@@ -86,8 +71,8 @@
 }
 
 .section-title {
-  font-size: clamp(1.8rem, 2.7vw + 0.6rem, 2.85rem);
-  line-height: 1.12;
+  font-size: clamp(1.85rem, 2.8vw + 0.6rem, 3rem);
+  line-height: 1.1;
   letter-spacing: -0.025em;
 }
 

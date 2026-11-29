@@ -25,7 +25,7 @@ export default function HeroVideoStage() {
     let rafId = 0;
 
     const onScroll = () => {
-      const heroRange = Math.max(400, window.innerHeight * 1.15);
+      const heroRange = Math.max(500, window.innerHeight * 1.15);
       targetScrollRatio = Math.min(1, Math.max(0, window.scrollY / heroRange));
       lastScrollTs = performance.now();
       isScrubbing = window.scrollY > 8 && window.scrollY < heroRange;
@@ -35,28 +35,25 @@ export default function HeroVideoStage() {
       if (!finePointer || prefersReducedMotion) return;
       const nx = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
       const ny = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
-      targetRy = nx * 2.4;
-      targetRx = -ny * 1.8;
+      targetRy = nx * 2.2;
+      targetRx = -ny * 1.6;
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    // Start gentle playback when idle
     video.playbackRate = 0.85;
     video.play().catch(() => {});
 
     const tick = (now) => {
       rafId = requestAnimationFrame(tick);
 
-      // Smooth 3D mouse parallax tilt
       if (tiltEl && finePointer && !prefersReducedMotion) {
         curRx += (targetRx - curRx) * 0.06;
         curRy += (targetRy - curRy) * 0.06;
         tiltEl.style.transform = `perspective(1200px) rotateX(${curRx.toFixed(3)}deg) rotateY(${curRy.toFixed(3)}deg) scale(1.045)`;
       }
 
-      // Apple-style scroll scrubbing when actively scrolling within hero
       if (!prefersReducedMotion && video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0) {
         const recentlyScrolled = now - lastScrollTs < 1200;
         if (isScrubbing && recentlyScrolled) {
@@ -85,9 +82,9 @@ export default function HeroVideoStage() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#F8FAFC]"
+      className="pointer-events-none fixed inset-0 z-0 h-full w-full overflow-hidden bg-[#F8FAFC]"
     >
-      {/* 3D Perspective Container with Soft Edge-Feathered Vignette Mask */}
+      {/* Full-Bleed 100vw x 100vh Seamless Video Base Layer */}
       <div
         ref={tiltRef}
         className="video-vignette-mask h-full w-full transition-transform duration-150 ease-out will-change-transform"
@@ -98,14 +95,15 @@ export default function HeroVideoStage() {
           muted
           playsInline
           loop
+          autoPlay
           preload="auto"
           className="h-full w-full object-cover object-center opacity-90"
         />
       </div>
 
-      {/* Left-Side Daylight Alabaster Scrim so Hero Typography is 100% Crisp */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/80 to-transparent lg:via-[#F8FAFC]/65" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC] via-transparent to-[#F8FAFC]/45" />
+      {/* Left-to-Right White Gradient Scrim for Daylight Readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/82 to-transparent lg:via-[#F8FAFC]/64" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC]/75 via-transparent to-[#F8FAFC]/40" />
     </div>
   );
 }

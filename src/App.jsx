@@ -3,13 +3,9 @@ import {
   AlertCircle,
   ArrowDownRight,
   ArrowUpRight,
-  Building2,
   CheckCircle2,
   Clock3,
-  Cog,
   Compass,
-  Factory,
-  Home,
   IndianRupee,
   Send,
   ShieldCheck,
@@ -17,18 +13,11 @@ import {
   Users,
 } from 'lucide-react';
 import HeroVideoStage from './components/HeroVideoStage';
-import ServiceMediaViewport from './components/ServiceMediaViewport';
+import ServicesScrollShowcase from './components/ServicesScrollShowcase';
 import Navbar from './components/Navbar';
 import InquiryModal from './components/InquiryModal';
 import Footer from './components/Footer';
 import { CORE_SERVICES, HERO_MEDIA, TRUST_PILLARS } from './data/seawionData';
-
-const SERVICE_ICONS = {
-  industrial: Factory,
-  residential: Home,
-  building: Building2,
-  machine: Cog,
-};
 
 const PILLAR_ICONS = {
   quality: ShieldCheck,
@@ -38,7 +27,6 @@ const PILLAR_ICONS = {
 };
 
 export default function App() {
-  const [activeServiceId, setActiveServiceId] = useState('industrial');
   const [modalOpen, setModalOpen] = useState(false);
   const [modalService, setModalService] = useState('');
 
@@ -69,9 +57,6 @@ export default function App() {
     return () => obs.disconnect();
   }, []);
 
-  const activeService =
-    CORE_SERVICES.find((s) => s.id === activeServiceId) || CORE_SERVICES[0];
-
   const handleOpenQuote = (serviceTitle = '') => {
     setModalService(serviceTitle);
     setModalOpen(true);
@@ -87,23 +72,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#F8FAFC] text-[#0F172A]">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
+      {/* Persistent Fixed Full-Bleed 3D Architectural Backdrop (z-0) */}
+      <HeroVideoStage />
+
       {/* Sticky Frosted Glass Navbar (z-50) */}
       <Navbar onOpenQuote={handleOpenQuote} />
 
-      <main>
+      <main className="relative z-10">
         {/* ================= HERO SECTION ================= */}
         <section
           id="home"
-          className="relative flex min-h-[calc(100svh-4.5rem)] w-full items-center overflow-hidden bg-[#F8FAFC]"
+          className="flex min-h-[calc(100svh-4.5rem)] w-full items-center"
         >
-          {/* Seamless 3D-Style Scroll-Scrubbed Architectural Video */}
-          <HeroVideoStage />
-
-          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div className="max-w-xl">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#009E38]/25 bg-white/90 px-4 py-1.5 shadow-xs backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#009E38]/25 bg-white/85 px-4 py-1.5 shadow-xs backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-[#009E38]" />
                 <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#062B12] uppercase">
                   BUILDING A STRONGER TOMORROW
@@ -133,7 +118,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenQuote('')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:bg-white"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:bg-white"
                 >
                   <span>Request Consultation</span>
                   <ArrowUpRight className="h-4 w-4 text-[#009E38]" />
@@ -141,7 +126,7 @@ export default function App() {
               </div>
 
               {/* Subtle Floating HUD Tag */}
-              <div className="mt-10 inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-2 shadow-xs backdrop-blur-md">
+              <div className="mt-10 inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/75 px-3.5 py-2 shadow-xs backdrop-blur-md">
                 <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
                 <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-700 uppercase">
                   {HERO_MEDIA.hudLabel}
@@ -151,107 +136,14 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= 4 CORE SERVICES INTERACTIVE SHOWCASE ================= */}
-        <section id="services" className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
-          <div className="reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#009E38] uppercase">
-                Core Engineering Verticals
-              </span>
-              <h2 className="section-title mt-2 font-extrabold text-[#0F172A]">
-                Precision Across Every Structure
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-slate-600">
-              Select a construction vertical to inspect its real-time 3D architectural view and IS-code engineering specifications.
-            </p>
-          </div>
+        {/* ================= FULL-BLEED SLIDE-BY-SLIDE SERVICES ================= */}
+        <ServicesScrollShowcase onOpenQuote={handleOpenQuote} />
 
-          <div
-            id="capabilities"
-            className="mt-12 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10"
-          >
-            {/* Left: Interactive Bento Service Selector */}
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
-              {CORE_SERVICES.map((svc) => {
-                const Icon = SERVICE_ICONS[svc.id] || Building2;
-                const isActive = svc.id === activeServiceId;
-
-                return (
-                  <button
-                    key={svc.id}
-                    type="button"
-                    onClick={() => setActiveServiceId(svc.id)}
-                    onMouseEnter={() => setActiveServiceId(svc.id)}
-                    className={`group flex w-full cursor-pointer items-start gap-4 rounded-2xl p-4 text-left transition-all duration-200 sm:p-5 ${
-                      isActive
-                        ? 'bg-white shadow-lg shadow-slate-900/6 ring-2 ring-[#009E38]'
-                        : 'border border-slate-200/80 bg-white/60 hover:bg-white hover:shadow-md'
-                    }`}
-                  >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${
-                        isActive
-                          ? 'bg-[#009E38] text-white'
-                          : 'bg-[#009E38]/10 text-[#009E38] group-hover:bg-[#009E38] group-hover:text-white'
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-base font-bold text-[#0F172A]">
-                          {svc.title}
-                        </h3>
-                        <span className="hidden font-mono text-[10px] font-semibold text-[#009E38] sm:inline">
-                          {svc.metric}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                        {svc.tagline}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Right: Seamless 3D-Style Video / CAD-to-Render Viewport + Spec Panel */}
-            <div className="frosted-panel rounded-3xl p-4 sm:p-6 lg:col-span-7">
-              <ServiceMediaViewport service={activeService} />
-
-              <div className="mt-6 flex flex-col justify-between gap-5 px-2 sm:flex-row sm:items-end">
-                <div className="max-w-lg">
-                  <div className="flex flex-wrap gap-2">
-                    {activeService.specs.map((spec) => (
-                      <span
-                        key={spec}
-                        className="rounded-lg border border-[#009E38]/20 bg-[#009E38]/8 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#062B12]"
-                      >
-                        {spec}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                    {activeService.description}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleOpenQuote(activeService.title)}
-                  className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#009E38] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#062B12]"
-                >
-                  <span>Consult on {activeService.shortTitle}</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= WHY CHOOSE SEAWION (4-PILLAR TRUST STRIP) ================= */}
-        <section id="why-seawion" className="border-y border-slate-200/80 bg-white py-20">
+        {/* ================= WHY CHOOSE SEAWION (FROSTED OVER 3D BACKDROP) ================= */}
+        <section
+          id="why-seawion"
+          className="border-y border-slate-200/70 bg-white/75 py-20 backdrop-blur-md"
+        >
           <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
             <div className="reveal-item flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
@@ -274,7 +166,7 @@ export default function App() {
                   <div
                     key={pillar.id}
                     style={{ transitionDelay: `${idx * 65}ms` }}
-                    className="reveal-item rounded-2xl border border-slate-200/90 bg-[#F8FAFC] p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#009E38]/40 hover:bg-white hover:shadow-lg hover:shadow-slate-900/5"
+                    className="reveal-item rounded-2xl border border-slate-200/80 bg-white/75 p-6 backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-[#009E38]/40 hover:bg-white/95 hover:shadow-lg hover:shadow-slate-900/5"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#009E38]/10 text-[#009E38]">
@@ -297,9 +189,9 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= ABOUT & INSTANT QUOTE SECTION ================= */}
+        {/* ================= ABOUT & CONSULTATION (FROSTED OVER 3D BACKDROP) ================= */}
         <section id="about" className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
-          <div className="frosted-panel rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div className="rounded-3xl border border-slate-200/80 bg-white/75 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-md sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
               {/* Corporate Overview */}
               <div className="reveal-item lg:col-span-6">
@@ -314,30 +206,30 @@ export default function App() {
                   Together We Build Better
                 </h2>
 
-                <p className="mt-4 text-base leading-relaxed text-slate-600">
+                <p className="mt-4 text-base leading-relaxed text-slate-700">
                   At <strong className="font-semibold text-[#0F172A]">SEAWION ENGINEERING</strong>, every project is anchored in geotechnical rigor, IS-code structural detailing, and disciplined execution. Whether erecting high-span industrial PEB bays, multi-story residential towers, commercial complexes, or vibration-isolated heavy machine foundations, we deliver enduring structures on schedule.
                 </p>
 
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
+                  <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm">
                     <p className="font-display text-2xl font-extrabold text-[#009E38]">IS-Code</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Lab-Verified QA</p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200/80 bg-white p-4">
+                  <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm">
                     <p className="font-display text-2xl font-extrabold text-[#0F172A]">100%</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Transparent BOQ</p>
                   </div>
-                  <div className="col-span-2 rounded-2xl border border-slate-200/80 bg-white p-4 sm:col-span-1">
+                  <div className="col-span-2 rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm sm:col-span-1">
                     <p className="font-display text-2xl font-extrabold text-[#F59E0B]">Turnkey</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Design to Handover</p>
                   </div>
                 </div>
               </div>
 
-              {/* Frosted Glass Project Inquiry Form */}
+              {/* Frosted Glass Consultation Form */}
               <div
                 id="contact"
-                className="reveal-item rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm lg:col-span-6 sm:p-7"
+                className="reveal-item rounded-2xl border border-slate-200/90 bg-white/80 p-6 shadow-sm backdrop-blur-md lg:col-span-6 sm:p-7"
               >
                 <h3 className="text-xl font-bold text-[#0F172A]">
                   Instant Project Quote
@@ -388,7 +280,7 @@ export default function App() {
                           placeholder="Your Name"
                           value={inlineForm.name}
                           onChange={(e) => setInlineForm({ ...inlineForm, name: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -408,7 +300,7 @@ export default function App() {
                           placeholder="+91 98XXX XXXXX or email"
                           value={inlineForm.contact}
                           onChange={(e) => setInlineForm({ ...inlineForm, contact: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -427,7 +319,7 @@ export default function App() {
                           required
                           value={inlineForm.service}
                           onChange={(e) => setInlineForm({ ...inlineForm, service: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
                         >
                           {CORE_SERVICES.map((s) => (
                             <option key={s.id} value={s.title}>
@@ -449,7 +341,7 @@ export default function App() {
                           placeholder="City / Industrial Area"
                           value={inlineForm.location}
                           onChange={(e) => setInlineForm({ ...inlineForm, location: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -468,7 +360,7 @@ export default function App() {
                         placeholder="Built-up area, load specs, or timeline..."
                         value={inlineForm.requirements}
                         onChange={(e) => setInlineForm({ ...inlineForm, requirements: e.target.value })}
-                        className="seawion-input mt-1 w-full resize-none rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                        className="seawion-input mt-1 w-full resize-none rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
                       />
                     </div>
 
