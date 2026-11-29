@@ -100,9 +100,15 @@ function SlideBackground({ service, isActive }) {
         <FullBleedMachineCutaway />
       )}
 
-      {/* Left-to-Right White Gradient Scrim (identical to Hero seamless editorial aesthetic) */}
+      {/* Left-to-Right White Gradient Scrim + Soft Top-and-Bottom #F8FAFC Blending */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/88 to-transparent lg:via-[#F8FAFC]/70" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC]/80 via-transparent to-[#F8FAFC]/40" />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, #F8FAFC 0%, transparent 18%, transparent 80%, #F8FAFC 100%)',
+        }}
+      />
     </div>
   );
 }

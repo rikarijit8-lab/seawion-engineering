@@ -55,7 +55,7 @@ export default function Navbar({ onOpenQuote }) {
 
   return (
     <>
-      <header className="frosted-nav sticky top-0 z-50 w-full">
+      <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-xl">
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
           {/* Left: Seamless Transparent Vector Logo */}
           <a

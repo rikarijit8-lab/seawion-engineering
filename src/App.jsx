@@ -9,7 +9,6 @@ import {
   IndianRupee,
   Send,
   ShieldCheck,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import HeroVideoStage from './components/HeroVideoStage';
@@ -17,7 +16,7 @@ import ServicesScrollShowcase from './components/ServicesScrollShowcase';
 import Navbar from './components/Navbar';
 import InquiryModal from './components/InquiryModal';
 import Footer from './components/Footer';
-import { CORE_SERVICES, HERO_MEDIA, TRUST_PILLARS } from './data/seawionData';
+import { CORE_SERVICES, TRUST_PILLARS } from './data/seawionData';
 
 const PILLAR_ICONS = {
   quality: ShieldCheck,
@@ -73,22 +72,21 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#F8FAFC] text-[#0F172A]">
-      {/* Persistent Fixed Full-Bleed 3D Architectural Backdrop (z-0) */}
-      <HeroVideoStage />
-
-      {/* Sticky Frosted Glass Navbar (z-50) */}
+      {/* Sticky High-Opacity Frosted Navbar (z-50) */}
       <Navbar onOpenQuote={handleOpenQuote} />
 
       <main className="relative z-10">
-        {/* ================= HERO SECTION ================= */}
+        {/* ================= HERO SECTION (Tight 88vh, Self-Contained Video) ================= */}
         <section
           id="home"
-          className="flex min-h-[calc(100svh-4.5rem)] w-full items-center"
+          className="relative flex min-h-[88svh] w-full items-center overflow-hidden"
         >
-          <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+          <HeroVideoStage />
+
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-12 pb-12 sm:px-6 lg:px-8 lg:pt-16 lg:pb-12">
             <div className="max-w-xl">
               {/* Pill Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#009E38]/25 bg-white/85 px-4 py-1.5 shadow-xs backdrop-blur-md">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#009E38]/25 bg-white/90 px-4 py-1.5 shadow-xs backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-[#009E38]" />
                 <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#062B12] uppercase">
                   BUILDING A STRONGER TOMORROW
@@ -96,18 +94,18 @@ export default function App() {
               </div>
 
               {/* Editorial Display Headline */}
-              <h1 className="hero-title mt-6 font-extrabold text-[#0F172A]">
+              <h1 className="hero-title mt-5 font-extrabold text-[#0F172A]">
                 Your Trusted Partner{' '}
                 <span className="text-[#009E38]">in Construction</span>
               </h1>
 
               {/* Concise Corporate Summary */}
-              <p className="mt-5 text-base leading-relaxed text-slate-700 sm:text-lg">
+              <p className="mt-4 text-base leading-relaxed text-slate-700 sm:text-lg">
                 <strong className="font-semibold text-[#0F172A]">SEAWION ENGINEERING</strong> delivers turnkey civil infrastructure, industrial PEB facilities, modern residential complexes, commercial buildings, and precision vibration-isolated machine foundations.
               </p>
 
               {/* Dual CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#services"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#009E38] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#009E38]/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#062B12]"
@@ -118,19 +116,11 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenQuote('')}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:bg-white"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#0F172A] shadow-xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:bg-white"
                 >
                   <span>Request Consultation</span>
                   <ArrowUpRight className="h-4 w-4 text-[#009E38]" />
                 </button>
-              </div>
-
-              {/* Subtle Floating HUD Tag */}
-              <div className="mt-10 inline-flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/75 px-3.5 py-2 shadow-xs backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />
-                <span className="font-mono text-[11px] font-semibold tracking-wider text-slate-700 uppercase">
-                  {HERO_MEDIA.hudLabel}
-                </span>
               </div>
             </div>
           </div>
@@ -139,7 +129,7 @@ export default function App() {
         {/* ================= FULL-BLEED SLIDE-BY-SLIDE SERVICES ================= */}
         <ServicesScrollShowcase onOpenQuote={handleOpenQuote} />
 
-        {/* ================= WHY CHOOSE SEAWION (FROSTED OVER 3D BACKDROP) ================= */}
+        {/* ================= WHY CHOOSE SEAWION ================= */}
         <section
           id="why-seawion"
           className="border-y border-slate-200/70 bg-white/75 py-20 backdrop-blur-md"
@@ -166,7 +156,7 @@ export default function App() {
                   <div
                     key={pillar.id}
                     style={{ transitionDelay: `${idx * 65}ms` }}
-                    className="reveal-item rounded-2xl border border-slate-200/80 bg-white/75 p-6 backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-[#009E38]/40 hover:bg-white/95 hover:shadow-lg hover:shadow-slate-900/5"
+                    className="reveal-item rounded-2xl border border-slate-200/80 bg-white/80 p-6 backdrop-blur-md transition-all duration-200 hover:-translate-y-1 hover:border-[#009E38]/40 hover:bg-white hover:shadow-lg hover:shadow-slate-900/5"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#009E38]/10 text-[#009E38]">
@@ -189,7 +179,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= ABOUT & CONSULTATION (FROSTED OVER 3D BACKDROP) ================= */}
+        {/* ================= ABOUT & CONSULTATION ================= */}
         <section id="about" className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-200/80 bg-white/75 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-md sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -211,15 +201,15 @@ export default function App() {
                 </p>
 
                 <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm">
+                  <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-4">
                     <p className="font-display text-2xl font-extrabold text-[#009E38]">IS-Code</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Lab-Verified QA</p>
                   </div>
-                  <div className="rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm">
+                  <div className="rounded-2xl border border-slate-200/80 bg-white/85 p-4">
                     <p className="font-display text-2xl font-extrabold text-[#0F172A]">100%</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Transparent BOQ</p>
                   </div>
-                  <div className="col-span-2 rounded-2xl border border-slate-200/80 bg-white/80 p-4 backdrop-blur-sm sm:col-span-1">
+                  <div className="col-span-2 rounded-2xl border border-slate-200/80 bg-white/85 p-4 sm:col-span-1">
                     <p className="font-display text-2xl font-extrabold text-[#F59E0B]">Turnkey</p>
                     <p className="mt-1 text-xs font-medium text-slate-600">Design to Handover</p>
                   </div>
@@ -229,7 +219,7 @@ export default function App() {
               {/* Frosted Glass Consultation Form */}
               <div
                 id="contact"
-                className="reveal-item rounded-2xl border border-slate-200/90 bg-white/80 p-6 shadow-sm backdrop-blur-md lg:col-span-6 sm:p-7"
+                className="reveal-item rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-sm backdrop-blur-md lg:col-span-6 sm:p-7"
               >
                 <h3 className="text-xl font-bold text-[#0F172A]">
                   Instant Project Quote
@@ -280,7 +270,7 @@ export default function App() {
                           placeholder="Your Name"
                           value={inlineForm.name}
                           onChange={(e) => setInlineForm({ ...inlineForm, name: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38]"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -300,7 +290,7 @@ export default function App() {
                           placeholder="+91 98XXX XXXXX or email"
                           value={inlineForm.contact}
                           onChange={(e) => setInlineForm({ ...inlineForm, contact: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38]"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -319,7 +309,7 @@ export default function App() {
                           required
                           value={inlineForm.service}
                           onChange={(e) => setInlineForm({ ...inlineForm, service: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38]"
                         >
                           {CORE_SERVICES.map((s) => (
                             <option key={s.id} value={s.title}>
@@ -341,7 +331,7 @@ export default function App() {
                           placeholder="City / Industrial Area"
                           value={inlineForm.location}
                           onChange={(e) => setInlineForm({ ...inlineForm, location: e.target.value })}
-                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                          className="seawion-input mt-1 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38]"
                         />
                         <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -360,7 +350,7 @@ export default function App() {
                         placeholder="Built-up area, load specs, or timeline..."
                         value={inlineForm.requirements}
                         onChange={(e) => setInlineForm({ ...inlineForm, requirements: e.target.value })}
-                        className="seawion-input mt-1 w-full resize-none rounded-xl border border-slate-300 bg-white/80 px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38] focus:bg-white"
+                        className="seawion-input mt-1 w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#009E38]"
                       />
                     </div>
 

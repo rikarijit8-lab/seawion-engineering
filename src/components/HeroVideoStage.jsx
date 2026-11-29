@@ -82,9 +82,9 @@ export default function HeroVideoStage() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 h-full w-full overflow-hidden bg-[#F8FAFC]"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden bg-[#F8FAFC]"
     >
-      {/* Full-Bleed 100vw x 100vh Seamless Video Base Layer */}
+      {/* Full-Bleed Seamless Video Base Layer Contained in Hero */}
       <div
         ref={tiltRef}
         className="video-vignette-mask h-full w-full transition-transform duration-150 ease-out will-change-transform"
@@ -103,7 +103,14 @@ export default function HeroVideoStage() {
 
       {/* Left-to-Right White Gradient Scrim for Daylight Readability */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/82 to-transparent lg:via-[#F8FAFC]/64" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#F8FAFC]/75 via-transparent to-[#F8FAFC]/40" />
+      {/* Smooth Bottom Fade (70% -> 100% #F8FAFC) to eliminate any hard horizontal seam */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(248,250,252,0.25) 0%, transparent 25%, transparent 68%, #F8FAFC 100%)',
+        }}
+      />
     </div>
   );
 }
