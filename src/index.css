@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 @theme {
+  --color-obsidian: #06110B;
+  --color-obsidian-card: #0A1911;
+  --color-obsidian-footer: #040C07;
+  --color-brand-emerald: #00C848;
   --color-brand-green: #009E38;
-  --color-brand-forest: #083D19;
   --color-brand-amber: #F59E0B;
-  --color-surface-light: #F8FAFC;
-  --color-ink-slate: #0F172A;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -17,8 +18,8 @@
     max-width: 100%;
     overflow-x: hidden;
     font-family: var(--font-sans);
-    background-color: #F8FAFC;
-    color: #0F172A;
+    background-color: #06110B;
+    color: #F1F5F9;
   }
 
   h1,
@@ -29,68 +30,83 @@
   }
 }
 
-/* Architectural Blueprint Grid Overlay */
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 158, 56, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 158, 56, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-}
-
-/* Frosted Glassmorphism */
-.glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+/* Architectural Obsidian Glassmorphism */
+.obsidian-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 25, 17, 0.78) 0%,
+    rgba(6, 17, 11, 0.88) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
-    0 10px 35px -10px rgba(8, 61, 25, 0.08),
-    0 1px 3px rgba(15, 23, 42, 0.04);
+    0 24px 60px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-.glass-nav {
-  background: rgba(248, 250, 252, 0.84);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+.obsidian-nav {
+  background: rgba(6, 17, 11, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Fluid Typography Helpers */
+.bento-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(14, 34, 23, 0.72) 0%,
+    rgba(6, 17, 11, 0.86) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+.bento-card:hover {
+  border-color: rgba(0, 200, 72, 0.45);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 200, 72, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Fluid Architectural Typography */
 .hero-title {
-  font-size: clamp(2.15rem, 4.6vw + 0.75rem, 4.25rem);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.15rem, 4.4vw + 0.7rem, 4.35rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 2.8vw + 0.65rem, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.75rem, 2.7vw + 0.65rem, 2.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
-/* Native Modal Dialog Scroll Containment (Modern Web Guidance) */
+/* Native Modal Dialog Scroll Containment */
 dialog:modal {
   overscroll-behavior: contain;
 }
 
 dialog::backdrop {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(2, 8, 5, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Post-Interaction Form Validation (:user-invalid / :user-valid) */
+/* Post-Interaction Form Validation (Dark Theme) */
 .seawion-input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .seawion-input:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #DC2626;
-  background-color: #FEF2F2;
+  border-color: #EF4444;
+  background-color: rgba(127, 29, 29, 0.25);
 }
 
 .seawion-input:is(:user-invalid, .user-invalid-fallback) + .seawion-error {
@@ -98,7 +114,7 @@ dialog::backdrop {
 }
 
 .seawion-input:user-valid {
-  border-color: #009E38;
+  border-color: #00C848;
 }
 
 .seawion-error {
@@ -119,10 +135,23 @@ dialog.mobile-drawer {
 }
 
 dialog.mobile-drawer::backdrop {
-  background: rgba(8, 61, 25, 0.45);
-  backdrop-filter: blur(4px);
+  background: rgba(2, 8, 5, 0.68);
+  backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
+}
+
+/* Staggered Scroll Reveals (Opt-in under prefers-reduced-motion: no-preference) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-item {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
