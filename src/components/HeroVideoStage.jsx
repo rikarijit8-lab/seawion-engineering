@@ -84,10 +84,10 @@ export default function HeroVideoStage() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden bg-[#F8FAFC]"
     >
-      {/* Full-Bleed Seamless Video Base Layer Contained in Hero */}
+      {/* Full-Bleed Crisp Video Base Layer */}
       <div
         ref={tiltRef}
-        className="video-vignette-mask h-full w-full transition-transform duration-150 ease-out will-change-transform"
+        className="h-full w-full transition-transform duration-150 ease-out will-change-transform"
       >
         <video
           ref={videoRef}
@@ -97,18 +97,25 @@ export default function HeroVideoStage() {
           loop
           autoPlay
           preload="auto"
-          className="h-full w-full object-cover object-center opacity-90"
+          style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+          className="h-full w-full object-cover object-center opacity-100"
         />
       </div>
 
-      {/* Left-to-Right White Gradient Scrim for Daylight Readability */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/82 to-transparent lg:via-[#F8FAFC]/64" />
-      {/* Smooth Bottom Fade (70% -> 100% #F8FAFC) to eliminate any hard horizontal seam */}
+      {/* Localized Left-Side Text Readability Scrim Only (Right 60% 100% Raw & Vivid) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(248,250,252,0.25) 0%, transparent 25%, transparent 68%, #F8FAFC 100%)',
+            'linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 32%, rgba(255,255,255,0.0) 58%)',
+        }}
+      />
+      {/* Thin 5% Top & Bottom Edge Blend */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, #F8FAFC 0%, transparent 5%, transparent 95%, #F8FAFC 100%)',
         }}
       />
     </div>

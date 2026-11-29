@@ -82,7 +82,7 @@ function SlideBackground({ service, isActive }) {
       }`}
     >
       {activeSrc ? (
-        <div className="video-vignette-mask h-full w-full">
+        <div className="h-full w-full">
           <video
             ref={videoRef}
             key={activeSrc}
@@ -93,20 +93,28 @@ function SlideBackground({ service, isActive }) {
             playsInline
             preload="auto"
             onError={() => setPrimaryFailed(true)}
-            className="h-full w-full object-cover object-center"
+            style={{ filter: 'contrast(1.08) saturate(1.12)' }}
+            className="h-full w-full object-cover object-center opacity-100"
           />
         </div>
       ) : (
         <FullBleedMachineCutaway />
       )}
 
-      {/* Left-to-Right White Gradient Scrim + Soft Top-and-Bottom #F8FAFC Blending */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#F8FAFC] via-[#F8FAFC]/88 to-transparent lg:via-[#F8FAFC]/70" />
+      {/* Localized Left-Side Text Readability Scrim Only (Right 60% 100% Raw & Vivid) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, #F8FAFC 0%, transparent 18%, transparent 80%, #F8FAFC 100%)',
+            'linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.72) 32%, rgba(255,255,255,0.0) 58%)',
+        }}
+      />
+      {/* Thin 5% Top & Bottom Edge Blend */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(to bottom, #F8FAFC 0%, transparent 5%, transparent 95%, #F8FAFC 100%)',
         }}
       />
     </div>
