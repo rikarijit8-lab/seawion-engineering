@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #06110B;
-  --color-obsidian-card: #0A1911;
-  --color-obsidian-footer: #040C07;
-  --color-brand-emerald: #00C848;
+  --color-alabaster: #F8FAFC;
+  --color-ink: #0F172A;
   --color-brand-green: #009E38;
+  --color-brand-forest: #062B12;
   --color-brand-amber: #F59E0B;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Syne", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -18,8 +17,8 @@
     max-width: 100%;
     overflow-x: hidden;
     font-family: var(--font-sans);
-    background-color: #06110B;
-    color: #F1F5F9;
+    background-color: #F8FAFC;
+    color: #0F172A;
   }
 
   h1,
@@ -30,59 +29,65 @@
   }
 }
 
-/* Architectural Obsidian Glassmorphism */
-.obsidian-glass {
-  background: linear-gradient(
-    145deg,
-    rgba(10, 25, 17, 0.78) 0%,
-    rgba(6, 17, 11, 0.88) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    0 24px 60px -15px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.obsidian-nav {
-  background: rgba(6, 17, 11, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
-}
-
-.bento-card {
-  position: relative;
-  background: linear-gradient(
-    160deg,
-    rgba(14, 34, 23, 0.72) 0%,
-    rgba(6, 17, 11, 0.86) 100%
-  );
+/* Apple-Inspired Frosted Glass Panels */
+.frosted-panel {
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-}
-
-.bento-card:hover {
-  border-color: rgba(0, 200, 72, 0.45);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow:
-    0 20px 50px -15px rgba(0, 200, 72, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 20px 50px -16px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
-/* Fluid Architectural Typography */
+.frosted-nav {
+  background: rgba(248, 250, 252, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+/* Soft Edge-Feathered Mask for Seamless Daylight Video Integration */
+.video-vignette-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 85% at 62% 50%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 0.55) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 85% 85% at 62% 50%,
+    rgba(0, 0, 0, 1) 42%,
+    rgba(0, 0, 0, 0.55) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.service-video-mask {
+  -webkit-mask-image: radial-gradient(
+    ellipse 94% 92% at 50% 50%,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0.75) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 94% 92% at 50% 50%,
+    rgba(0, 0, 0, 1) 62%,
+    rgba(0, 0, 0, 0.75) 84%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Fluid Typography */
 .hero-title {
-  font-size: clamp(2.15rem, 4.4vw + 0.7rem, 4.35rem);
-  line-height: 1.03;
+  font-size: clamp(2.25rem, 4.3vw + 0.75rem, 4.35rem);
+  line-height: 1.05;
   letter-spacing: -0.03em;
 }
 
 .section-title {
-  font-size: clamp(1.75rem, 2.7vw + 0.65rem, 2.9rem);
-  line-height: 1.1;
+  font-size: clamp(1.8rem, 2.7vw + 0.6rem, 2.85rem);
+  line-height: 1.12;
   letter-spacing: -0.025em;
 }
 
@@ -92,21 +97,21 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background: rgba(2, 8, 5, 0.72);
+  background: rgba(15, 23, 42, 0.48);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Post-Interaction Form Validation (Dark Theme) */
+/* Post-Interaction Form Validation */
 .seawion-input {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .seawion-input:is(:user-invalid, .user-invalid-fallback) {
-  border-color: #EF4444;
-  background-color: rgba(127, 29, 29, 0.25);
+  border-color: #DC2626;
+  background-color: #FEF2F2;
 }
 
 .seawion-input:is(:user-invalid, .user-invalid-fallback) + .seawion-error {
@@ -114,7 +119,7 @@ dialog::backdrop {
 }
 
 .seawion-input:user-valid {
-  border-color: #00C848;
+  border-color: #009E38;
 }
 
 .seawion-error {
@@ -135,18 +140,18 @@ dialog.mobile-drawer {
 }
 
 dialog.mobile-drawer::backdrop {
-  background: rgba(2, 8, 5, 0.68);
+  background: rgba(6, 43, 18, 0.42);
   backdrop-filter: blur(6px);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
-/* Staggered Scroll Reveals (Opt-in under prefers-reduced-motion: no-preference) */
+/* Staggered Reveals */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-item {
     opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .reveal-item.is-visible {
     opacity: 1;

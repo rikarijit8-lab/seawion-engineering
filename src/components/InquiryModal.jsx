@@ -9,8 +9,8 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
     name: '',
     contact: '',
     service: initialService || 'Industrial Construction',
-    scale: '',
-    message: '',
+    location: '',
+    requirements: '',
   });
 
   useEffect(() => {
@@ -78,60 +78,60 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
       ref={dialogRef}
       closedby="any"
       aria-labelledby="inquiry-modal-title"
-      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-2xl border border-white/12 bg-[#08150E] p-0 text-slate-100 shadow-2xl"
+      className="m-auto w-[min(34rem,calc(100vw-2rem))] rounded-3xl border border-slate-200 bg-white p-0 text-[#0F172A] shadow-2xl"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-[#08150E]">
-        <div className="h-1.5 w-full bg-gradient-to-r from-[#009E38] via-[#00C848] to-[#F59E0B]" />
+      <div className="relative overflow-hidden rounded-3xl bg-white">
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#062B12] via-[#009E38] to-[#F59E0B]" />
 
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#00C848]/30 bg-[#00C848]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#00C848] uppercase">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#009E38]/10 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#062B12] uppercase">
                 Project Consultation
               </span>
-              <h1 id="inquiry-modal-title" className="mt-2.5 text-2xl font-bold text-white">
-                Start Your Project
+              <h1 id="inquiry-modal-title" className="mt-2.5 text-2xl font-bold text-[#0F172A]">
+                Request Engineering Quote
               </h1>
-              <p className="mt-1 text-sm text-slate-400">
-                Share your structural scope for a preliminary engineering BOQ &amp; milestone plan.
+              <p className="mt-1 text-sm text-slate-600">
+                Share your project parameters for a preliminary structural &amp; BOQ estimate.
               </p>
             </div>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close quote modal"
-              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
           {submitted ? (
-            <div className="mt-6 rounded-2xl border border-[#00C848]/30 bg-[#00C848]/10 p-6 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#00C848] text-slate-950">
+            <div className="mt-6 rounded-2xl border border-[#009E38]/25 bg-[#009E38]/6 p-6 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#009E38] text-white">
                 <CheckCircle2 className="h-6 w-6" />
               </div>
-              <h2 className="mt-4 text-lg font-bold text-white">
-                Consultation Request Logged
+              <h2 className="mt-4 text-lg font-bold text-[#0F172A]">
+                Consultation Request Received
               </h2>
-              <p className="mt-1.5 text-sm text-slate-300">
-                Thank you, <span className="font-semibold text-white">{formData.name}</span>. Our civil engineering desk will contact you regarding your{' '}
-                <span className="font-semibold text-[#00C848]">{formData.service}</span> project.
+              <p className="mt-1.5 text-sm text-slate-600">
+                Thank you, <span className="font-semibold text-[#0F172A]">{formData.name}</span>. Our civil engineering team will contact you shortly regarding your{' '}
+                <span className="font-semibold text-[#062B12]">{formData.service}</span> project.
               </p>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
-                className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#009E38] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#F59E0B] hover:text-slate-950"
+                className="mt-5 inline-flex cursor-pointer items-center justify-center rounded-xl bg-[#062B12] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#009E38]"
               >
-                Return to Showcase
+                Back to Seawion
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-name" className="block font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-                    Full Name *
+                  <label htmlFor="inq-name" className="block text-xs font-semibold tracking-wide text-slate-700 uppercase">
+                    Name *
                   </label>
                   <input
                     id="inq-name"
@@ -144,16 +144,16 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
                     placeholder="e.g. Rajesh Sharma"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="seawion-input mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00C848] focus:bg-white/10"
+                    className="seawion-input mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#009E38] focus:bg-white"
                   />
-                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-400">
+                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Please enter your full name.</span>
+                    <span>Please enter your name.</span>
                   </p>
                 </div>
 
                 <div>
-                  <label htmlFor="inq-contact" className="block font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
+                  <label htmlFor="inq-contact" className="block text-xs font-semibold tracking-wide text-slate-700 uppercase">
                     Phone / Email *
                   </label>
                   <input
@@ -165,9 +165,9 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
                     placeholder="+91 98XXX XXXXX or email"
                     value={formData.contact}
                     onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
-                    className="seawion-input mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00C848] focus:bg-white/10"
+                    className="seawion-input mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#009E38] focus:bg-white"
                   />
-                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-400">
+                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Enter a valid phone number or email.</span>
                   </p>
@@ -176,8 +176,8 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-service" className="block font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-                    Service Vertical *
+                  <label htmlFor="inq-service" className="block text-xs font-semibold tracking-wide text-slate-700 uppercase">
+                    Service Category *
                   </label>
                   <select
                     id="inq-service"
@@ -185,7 +185,7 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
                     required
                     value={formData.service}
                     onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="seawion-input mt-1.5 w-full rounded-xl border border-white/15 bg-[#0A1911] px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#00C848]"
+                    className="seawion-input mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#009E38] focus:bg-white"
                   >
                     {CORE_SERVICES.map((s) => (
                       <option key={s.id} value={s.title}>
@@ -196,39 +196,39 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
                 </div>
 
                 <div>
-                  <label htmlFor="inq-scale" className="block font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-                    Project Scale *
+                  <label htmlFor="inq-location" className="block text-xs font-semibold tracking-wide text-slate-700 uppercase">
+                    Project Location *
                   </label>
                   <input
-                    id="inq-scale"
-                    name="scale"
+                    id="inq-location"
+                    name="location"
                     type="text"
                     required
                     minLength={2}
-                    placeholder="e.g. 50,000 sq.ft / M45 Block"
-                    value={formData.scale}
-                    onChange={(e) => setFormData({ ...formData, scale: e.target.value })}
-                    className="seawion-input mt-1.5 w-full rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00C848] focus:bg-white/10"
+                    placeholder="City / Industrial Area"
+                    value={formData.location}
+                    onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                    className="seawion-input mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#009E38] focus:bg-white"
                   />
-                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-400">
+                  <p className="seawion-error mt-1 items-center gap-1 text-xs font-medium text-red-600">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    <span>Specify approximate project scale.</span>
+                    <span>Specify project location.</span>
                   </p>
                 </div>
               </div>
 
               <div>
-                <label htmlFor="inq-message" className="block font-mono text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-                  Technical Notes
+                <label htmlFor="inq-req" className="block text-xs font-semibold tracking-wide text-slate-700 uppercase">
+                  Requirements
                 </label>
                 <textarea
-                  id="inq-message"
-                  name="message"
+                  id="inq-req"
+                  name="requirements"
                   rows={3}
-                  placeholder="Site location, load requirements, or target timeline..."
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="seawion-input mt-1.5 w-full resize-none rounded-xl border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-[#00C848] focus:bg-white/10"
+                  placeholder="Approx. built-up area, machine load, or target timeline..."
+                  value={formData.requirements}
+                  onChange={(e) => setFormData({ ...formData, requirements: e.target.value })}
+                  className="seawion-input mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-[#0F172A] outline-none focus:border-[#009E38] focus:bg-white"
                 />
               </div>
 
@@ -236,13 +236,13 @@ export default function InquiryModal({ isOpen, initialService = '', onClose }) {
                 <button
                   type="button"
                   onClick={() => dialogRef.current?.close()}
-                  className="cursor-pointer rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-300 transition-colors hover:bg-white/8"
+                  className="cursor-pointer rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#009E38] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(0,158,56,0.4)] transition-all hover:bg-[#F59E0B] hover:text-slate-950"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#009E38] px-6 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#009E38]/25 transition-all hover:bg-[#062B12]"
                 >
                   <Send className="h-4 w-4" />
                   <span>Submit Request</span>

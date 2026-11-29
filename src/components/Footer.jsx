@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
+import SeawionLogo from './SeawionLogo';
 
 const SOCIAL_LINKS = [
   {
@@ -45,26 +46,19 @@ const SOCIAL_LINKS = [
 
 export default function Footer({ onOpenQuote }) {
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-white/10 bg-[#040C07] text-slate-200">
-      <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-6 lg:px-8">
+    <footer className="relative z-10 bg-[#062B12] text-white">
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          {/* Brand Column */}
+          {/* Brand Column with Seamless Transparent Vector Logo */}
           <div className="lg:col-span-5">
-            <div className="inline-flex overflow-hidden rounded-xl border border-white/20 bg-white px-3 py-1.5 shadow-[0_0_24px_rgba(0,200,72,0.2)]">
-              <img
-                src="./SEAWION_LOGO.jpeg"
-                alt="SEAWION ENGINEERING"
-                className="h-8 w-auto scale-[1.06] object-contain"
-              />
-            </div>
-            <p className="mt-4 font-mono text-xs font-semibold tracking-[0.22em] text-[#F59E0B] uppercase">
+            <SeawionLogo variant="dark" className="h-11 w-auto" />
+            <p className="mt-4 font-mono text-xs font-semibold tracking-[0.2em] text-[#F59E0B] uppercase">
               Together We Build Better
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-400">
-              High-precision industrial PEB hubs, biophilic residential towers, corporate buildings, and vibration-isolated machine foundations engineered to IS standards.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-emerald-100/80">
+              End-to-end civil infrastructure, industrial PEB facilities, residential complexes, commercial buildings, and precision machine foundations.
             </p>
 
-            {/* Circular Glass Social Buttons */}
             <div className="mt-6 flex items-center gap-3">
               {SOCIAL_LINKS.map((item) => (
                 <a
@@ -72,7 +66,7 @@ export default function Footer({ onOpenQuote }) {
                   href={item.href}
                   aria-label={item.name}
                   title={item.name}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-slate-200 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#00C848] hover:bg-[#00C848] hover:text-slate-950"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/8 text-emerald-50 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F59E0B] hover:bg-[#F59E0B] hover:text-slate-950"
                 >
                   {item.icon}
                 </a>
@@ -80,58 +74,63 @@ export default function Footer({ onOpenQuote }) {
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Quick Links */}
           <div className="lg:col-span-3">
-            <h2 className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <h2 className="font-mono text-xs font-semibold tracking-[0.2em] text-emerald-200/80 uppercase">
               Navigation
             </h2>
-            <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+            <ul className="mt-4 space-y-2.5 text-sm text-emerald-100/85">
               <li>
-                <a href="#about" className="transition-colors hover:text-[#00C848]">
-                  About
-                </a>
-              </li>
-              <li>
-                <a href="#services" className="transition-colors hover:text-[#00C848]">
+                <a href="#services" className="transition-colors hover:text-[#F59E0B]">
                   Services
                 </a>
               </li>
               <li>
-                <a href="#projects" className="transition-colors hover:text-[#00C848]">
-                  Projects
+                <a href="#capabilities" className="transition-colors hover:text-[#F59E0B]">
+                  Capabilities
+                </a>
+              </li>
+              <li>
+                <a href="#why-seawion" className="transition-colors hover:text-[#F59E0B]">
+                  Why Seawion
+                </a>
+              </li>
+              <li>
+                <a href="#about" className="transition-colors hover:text-[#F59E0B]">
+                  About &amp; Quote
                 </a>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={() => onOpenQuote('')}
-                  className="cursor-pointer transition-colors hover:text-[#00C848]"
+                  className="cursor-pointer transition-colors hover:text-[#F59E0B]"
                 >
-                  Contact
+                  Request Consultation
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Engineering Desk */}
+          {/* Direct Contact */}
           <div className="lg:col-span-4">
-            <h2 className="font-mono text-xs font-semibold tracking-[0.2em] text-slate-400 uppercase">
+            <h2 className="font-mono text-xs font-semibold tracking-[0.2em] text-emerald-200/80 uppercase">
               Engineering Desk
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-slate-300">
+            <ul className="mt-4 space-y-3 text-sm text-emerald-100/85">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
-                <span>Seawion Engineering HQ, Industrial &amp; Civil Infrastructure Hub, India</span>
+                <span>Seawion Engineering HQ, Civil &amp; Industrial Infrastructure Hub, India</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" />
-                <a href="tel:+919800000000" className="transition-colors hover:text-[#00C848]">
+                <a href="tel:+919800000000" className="transition-colors hover:text-[#F59E0B]">
                   +91 98000 00000
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-[#F59E0B]" />
-                <a href="mailto:projects@seawionengineering.com" className="transition-colors hover:text-[#00C848]">
+                <a href="mailto:projects@seawionengineering.com" className="transition-colors hover:text-[#F59E0B]">
                   projects@seawionengineering.com
                 </a>
               </li>
@@ -139,19 +138,9 @@ export default function Footer({ onOpenQuote }) {
           </div>
         </div>
 
-        {/* Large Architectural Watermark */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none mt-12 select-none overflow-hidden text-center"
-        >
-          <p className="font-display text-[clamp(3.2rem,14vw,11rem)] leading-none font-extrabold tracking-[0.12em] text-white/[0.035] uppercase">
-            SEAWION
-          </p>
-        </div>
-
-        <div className="mt-4 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-6 text-xs text-emerald-100/70 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} SEAWION ENGINEERING. All rights reserved.</p>
-          <p className="font-mono tracking-wider text-emerald-400/80">
+          <p className="font-mono tracking-wider text-emerald-200/85">
             BUILDING A STRONGER TOMORROW
           </p>
         </div>
