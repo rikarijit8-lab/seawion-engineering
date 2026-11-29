@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #009E38;
+  --color-brand-forest: #083D19;
+  --color-brand-amber: #F59E0B;
+  --color-surface-light: #F8FAFC;
+  --color-ink-slate: #0F172A;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Architectural Blueprint Grid Overlay */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 158, 56, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 158, 56, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+}
+
+/* Frosted Glassmorphism */
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 10px 35px -10px rgba(8, 61, 25, 0.08),
+    0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.glass-nav {
+  background: rgba(248, 250, 252, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Fluid Typography Helpers */
+.hero-title {
+  font-size: clamp(2.15rem, 4.6vw + 0.75rem, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 2.8vw + 0.65rem, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+/* Native Modal Dialog Scroll Containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Post-Interaction Form Validation (:user-invalid / :user-valid) */
+.seawion-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.seawion-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #DC2626;
+  background-color: #FEF2F2;
+}
+
+.seawion-input:is(:user-invalid, .user-invalid-fallback) + .seawion-error {
+  display: flex;
+}
+
+.seawion-input:user-valid {
+  border-color: #009E38;
+}
+
+.seawion-error {
+  display: none;
+}
+
+/* Mobile Navigation Drawer Dialog */
+dialog.mobile-drawer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+dialog.mobile-drawer::backdrop {
+  background: rgba(8, 61, 25, 0.45);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
